@@ -23,7 +23,6 @@ HAND_CONNECTIONS = [
 
 
 def draw_hand(frame, landmarks):
-    return 
     h, w, _ = frame.shape
     pts = [(int(lm.x * w), int(lm.y * h)) for lm in landmarks]
 
@@ -106,7 +105,7 @@ def main():
 
             if result.hand_landmarks:
                 for hand_lms in result.hand_landmarks:
-                    draw_hand(frame, hand_lms)
+                    # draw_hand(frame, hand_lms)
 
                     idx_tip = hand_lms[8]
                     mid_tip = hand_lms[12]

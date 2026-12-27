@@ -1,5 +1,7 @@
 # hand sign detector
 
+Just make a simple hand sign detector that detect jjk hand signs.
+
 ## Getting started
 
 Open the project in PyBox and run `main.py`.
