@@ -49,6 +49,8 @@ def extract_points(hand_lms, frame_shape):
     # normalising the position so that 
     # the size of the hand doesn't matter
     scale = np.linalg.norm(mid_base)
+    if scale < 1e-6:
+        return None
     points = np.divide(points,scale)
 
     # rotating the position os the fingers
@@ -64,7 +66,11 @@ def extract_points(hand_lms, frame_shape):
     return points
 
 def main():
-    model = joblib.load("hand_sign_knn.pkl")
+    model_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "hand_sign_knn.pkl"
+    )
+    model = joblib.load(model_path)
 
     LABELS = {
         0: "None",
@@ -120,6 +126,8 @@ def main():
                     )
                     
                     points = extract_points(hand_lms,frame.shape)
+                    if points is None:
+                        continue
 
                     sample = points.flatten().reshape(1, -1)
                     prediction = model.predict(sample)
@@ -133,7 +141,7 @@ def main():
                         (255, 0, 0),
                         2
                     )
-                    if predicted_label != "None" or predicted_label is not None:
+                    if predicted_label != "None":
                         h, w, _ = frame.shape
                         
                         x = (int(idx_tip.x * w) + int(mid_tip.x * w)) // 2
